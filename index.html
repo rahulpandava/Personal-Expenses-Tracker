@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">▣</div>
+            <div class="brand-copy">
+                <h1>Expense Tracker</h1>
+                <p>Track <span>•</span> Analyse <span>•</span> Save</p>
+            </div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="card income-card">
+            <h3>Total Income</h3>
+            <p id="totalIncome">₹0</p>
+        </div>
+
+        <div class="card expense-card">
+            <h3>Total Expenses</h3>
+            <p id="totalExpense">₹0</p>
+        </div>
+
+        <div class="card balance-card">
+            <h3>Balance</h3>
+            <p id="balance">₹0</p>
+        </div>
+    </section>
+
+    <!-- Transaction Form -->
+    <section class="form-section">
+        <h3 id="formHeading">Add Transaction</h3>
+
+        <form id="transactionForm">
+            <label for="title">Title</label>
+            <input type="text" id="title"
+                   placeholder="Enter transaction title"
+                   required>
+
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount"
+                   placeholder="Enter amount"
+                   min="0.01" step="0.01" required>
+
+            <label for="type">Transaction Type</label>
+            <select id="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+
+            <button type="submit" id="submitButton">
+                Add Transaction
+            </button>
+
+            <button type="button" id="cancelEdit" hidden>
+                Cancel Edit
+            </button>
+        </form>
+    </section>
+
+    <!-- Monthly Budget -->
+    <section class="budget-section">
+        <h3>Monthly Budget</h3>
+
+        <label for="budgetAmount">
+            Set Monthly Budget (₹)
+        </label>
+
+        <input type="number" id="budgetAmount"
+               placeholder="Enter your budget"
+               min="1" step="0.01">
+
+        <button id="saveBudget">Save Budget</button>
+
+        <p>Monthly Budget: <strong id="budgetLimit">₹0</strong></p>
+        <p>Monthly Spending: <strong id="budgetSpent">₹0</strong></p>
+        <p>Remaining Budget: <strong id="budgetRemaining">₹0</strong></p>
+
+        <div class="progress-track">
+            <div id="budgetProgress"></div>
+        </div>
+
+        <p id="budgetMessage">
+            Set your monthly budget to get started.
+        </p>
+    </section>
+
+    <!-- Recent Transactions -->
+    <section class="recent-section">
+        <h3>Recent Transactions</h3>
+        <div id="recentTransactions">
+            <p>No recent transactions yet.</p>
+        </div>
+    </section>
+
+    <!-- Transaction History -->
+    <section class="transactions">
+        <h3>Transaction History</h3>
+
+ 
+      
+<div class="file-actions">
+    <button id="exportBtn">Export to CSV</button>
+
+    <div class="import-section">
+        <h4>Import Excel / CSV</h4>
+
+        <input
+            type="file"
+            id="importFile"
+            accept=".csv,.xlsx,.xls"
+        >
+
+        <button type="button" id="importBtn">
+            Import Transactions
+        </button>
+
+        <p id="importMessage">
+            Upload your Excel or CSV file.
+        </p>
+      
+<div id="importPreview" hidden>
+    <h4>Import Preview</h4>
+
+    <p>New Transactions:
+        <strong id="newCount">0</strong>
+    </p>
+
+    <p>Duplicates:
+        <strong id="duplicateCount">0</strong>
+    </p>
+
+    <p>Invalid Rows:
+        <strong id="invalidCount">0</strong>
+    </p>
+
+    <div id="previewList"></div>
+
+    <button type="button" id="confirmImport">
+        Confirm Import
+    </button>
+
+    <button type="button" id="cancelImport">
+        Cancel
+    </button>
+</div>
+
+    </div>
+</div>
+
+
+        <div class="filters">
+            <input type="text" id="search"
+                   placeholder="Search transactions...">
+
+            <select id="filter">
+                <option value="all">All Transactions</option>
+                <option value="income">Income</option>
+                <option value="expense">Expenses</option>
+            </select>
+        </div>
+
+        <div id="transactionList">
+            <p>No transactions yet.</p>
+        </div>
+    </section>
+
+    <!-- Expense Analytics -->
+    <section class="analytics">
+        <h3>Expense Analytics</h3>
+
+        <div class="month-selector">
+            <label for="analyticsMonth">Select Month</label>
+            <input type="month" id="analyticsMonth">
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <h4>Category-wise Expenses</h4>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h4>Monthly Income vs Expenses</h4>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card insights-card">
+                <h4>Spending Insights</h4>
+
+                <p>Highest Spending Category:
+                    <strong id="highestCategory">None</strong>
+                </p>
+
+                <p>Total Transactions:
+                    <strong id="transactionCount">0</strong>
+                </p>
+
+                <p>Total Amount Spent:
+                    <strong id="totalSpent">₹0</strong>
+                </p>
+
+                <p>Average Expense:
+                    <strong id="averageExpense">₹0</strong>
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Personal Expense Tracker | Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
+
