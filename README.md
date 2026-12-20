@@ -34,7 +34,7 @@ A simple and interactive web application to manage personal finances, track inco
 
 🌐 Live Website
 
-Coming soon...
+https://rahulpandava.github.io/Personal-Expenses-Tracker/
 
 🔒 Data Privacy
 
