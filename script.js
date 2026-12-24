@@ -184,6 +184,27 @@ transactionForm.addEventListener("submit", function(event) {
         alert("Please enter valid transaction details.");
         return;
     }
+     
+// Calculate current available balance
+const availableBalance = transactions.reduce((balance, item) => {
+    if (editingId !== null && item.id === editingId) {
+        return balance;
+    }
+
+    return balance + (
+        item.type === "income"
+            ? Number(item.amount)
+            : -Number(item.amount)
+    );
+}, 0);
+
+// Check whether expense exceeds available balance
+if (type === "expense" && amount > availableBalance) {
+    alert(
+        `Warning! Balance is low. Available balance: ${formatMoney(availableBalance)}`
+    );
+    return;
+}
 
     if (editingId !== null) {
         const index = transactions.findIndex(
